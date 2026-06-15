@@ -1,0 +1,96 @@
+# Waiting Line Experiment Configuration
+# LLaDA Original (4 parallelism levels) + DAPD paper mode
+
+# ============================================================
+# WAITING LINE TASKS
+# ============================================================
+
+waiting_line_tasks: &waiting_line_tasks
+  - waiting_line/copy
+  - waiting_line/insert_index
+  - waiting_line/insert_random
+  - waiting_line/remove_index
+  - waiting_line/remove_random
+  - waiting_line/replace_index
+  - waiting_line/replace_random
+  - waiting_line/reverse
+  - waiting_line/shuffle
+  - waiting_line/sort
+
+# ============================================================
+# COMMON SETTINGS
+# ============================================================
+
+gen_length: &gen_length 32
+block_length: &block_length 32  # Must equal gen_length
+temperature: &temperature 0.0
+
+# ============================================================
+# LLADA ORIGINAL CONFIGURATIONS
+# ============================================================
+
+# LLaDA 1x parallel (sequential, steps=32)
+llada_1x: &llada_1x
+  model:
+    model_name: GSAI-ML/LLaDA-8B-Instruct
+    accel_framework: null
+  generation:
+    temperature: *temperature
+    max_tokens: *gen_length
+    block_length: *block_length
+    steps: 32
+    remasking: low_confidence
+
+# LLaDA 2x parallel (steps=16)
+llada_2x: &llada_2x
+  model:
+    model_name: GSAI-ML/LLaDA-8B-Instruct
+    accel_framework: null
+  generation:
+    temperature: *temperature
+    max_tokens: *gen_length
+    block_length: *block_length
+    steps: 16
+    remasking: low_confidence
+
+# LLaDA 4x parallel (steps=8)
+llada_4x: &llada_4x
+  model:
+    model_name: GSAI-ML/LLaDA-8B-Instruct
+    accel_framework: null
+  generation:
+    temperature: *temperature
+    max_tokens: *gen_length
+    block_length: *block_length
+    steps: 8
+    remasking: low_confidence
+
+# LLaDA 8x parallel (steps=4)
+llada_8x: &llada_8x
+  model:
+    model_name: GSAI-ML/LLaDA-8B-Instruct
+    accel_framework: null
+  generation:
+    temperature: *temperature
+    max_tokens: *gen_length
+    block_length: *block_length
+    steps: 4
+    remasking: low_confidence
+
+# ============================================================
+# DAPD CONFIGURATION
+# ============================================================
+
+# DAPD Staged
+dapd_staged: &dapd_staged
+  model:
+    model_name: GSAI-ML/LLaDA-8B-Instruct
+    use_dapd: true
+    accel_framework: null
+  generation:
+    gen_length: *gen_length
+    block_length: *block_length
+    layer_ratio: 0.3
+    tau_min: 0.01
+    tau_max: 0.15
+    alg: dapd_staged

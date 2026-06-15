@@ -1,0 +1,28 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Local environment/editor state
+.cache/
+.env
+.venv/
+venv/
+.vscode/
+
+# Experiment outputs
+/results/
+/evaluation/lm-evaluation-harness/exp/results/
+/evaluation/ParallelBench/results/
+/baselines/**/results/
+
+# Logs and scheduler artifacts
+/logs/
+*.log
+*.out
+*.err
+*.lock
+*_lock
