@@ -1,4 +1,4 @@
-# DAPD
+# DAPD : Dependency-Aware Parallel Decoding via Attention for Diffusion LLMs
 
 ## Introduction
 
