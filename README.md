@@ -6,17 +6,21 @@ Parallel decoding for Diffusion LLMs (dLLMs) is difficult because each denoising
 
 ## Performance
 
-Each cell reports `Acc (%) / Steps (NFE)`. DAPD rows are
-results with torch `2.5.1+cu121`.
+Each cell reports `Acc (%) / Steps (NFE)`. DAPD rows are results with torch
+`2.5.1+cu121`.
 
 ### LLaDA
 
+DAPD 1-block reduces the average decoding steps from 256 to 33.8 steps
+for Direct (**🔥 7.6x fewer steps**) and 48.1 steps for Staged
+(**🔥 5.3x fewer steps**).
+
 | Method | HumanEval | MBPP | GSM8K | Math500 | IFEval |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **DAPD-Staged 1-block** | **36.6 / 45.2** | **40.4 / 37.6** | **71.1 / 48.9** | **28.4 / 58.9** | **62.0 / 50.1** |
-| **DAPD-Staged 4-block** | **37.8 / 92.8** | **38.8 / 96.8** | **74.6 / 111.0** | **27.8 / 123.3** | **58.0 / 99.7** |
 | **DAPD-Direct 1-block** | **34.2 / 23.5** | **36.0 / 22.5** | **71.4 / 34.0** | **27.6 / 46.5** | **57.3 / 42.6** |
 | **DAPD-Direct 4-block** | **42.7 / 59.5** | **38.8 / 36.7** | **75.8 / 61.4** | **26.2 / 84.6** | **58.6 / 94.6** |
+| **DAPD-Staged 1-block** | **36.6 / 45.2** | **40.4 / 37.6** | **71.1 / 48.9** | **28.4 / 58.9** | **62.0 / 50.1** |
+| **DAPD-Staged 4-block** | **37.8 / 92.8** | **38.8 / 96.8** | **74.6 / 111.0** | **27.8 / 123.3** | **58.0 / 99.7** |
 | Fast-dLLM 1-block | 10.4 / 40.7 | 9.6 / 34.2 | 7.5 / 89.4 | 1.8 / 76.4 | 41.7 / 31.7 |
 | EB-Sampler 1-block | 13.4 / 85.9 | 8.0 / 61.1 | 6.6 / 143.4 | 2.0 / 136.3 | 30.7 / 108.3 |
 | KLASS 1-block | 11.0 / 97.3 | 19.8 / 43.3 | 26.3 / 72.6 | 3.0 / 83.4 | 40.1 / 96.5 |
@@ -28,8 +32,8 @@ results with torch `2.5.1+cu121`.
 
 | Method | HumanEval Instruct | MBPP | GSM8K | Math500 | IFEval |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **DAPD-Staged** | **42.7 / 110.6** | **49.4 / 48.7** | **52.6 / 66.8** | **26.6 / 60.6** | **35.4 / 83.0** |
 | **DAPD-Direct** | **50.6 / 116.0** | **49.4 / 26.8** | **58.8 / 60.0** | **30.6 / 63.6** | **37.2 / 17.4** |
+| **DAPD-Staged** | **42.7 / 110.6** | **49.4 / 48.7** | **52.6 / 66.8** | **26.6 / 60.6** | **35.4 / 83.0** |
 | Fast-dLLM | 43.3 / 112.2 | 30.6 / 67.7 | 47.7 / 90.2 | 17.5 / 158.7 | 18.2 / 53.2 |
 | EB-Sampler | 45.7 / 155.4 | 30.6 / 186.5 | 44.5 / 127.6 | 13.0 / 190.5 | 7.1 / 115.2 |
 | KLASS | 59.8 / 133.3 | 34.4 / 60.8 | 45.1 / 154.4 | 13.0 / 204.2 | 7.1 / 132.1 |
